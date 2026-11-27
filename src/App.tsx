@@ -51,8 +51,8 @@ export default function Jaded() {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null)
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 3500)
-    return () => clearTimeout(timer)
+    const timer = window.setTimeout(() => setIsLoading(false), 3500)
+    return () => window.clearTimeout(timer)
   }, [])
 
   useEffect(() => {
@@ -62,35 +62,52 @@ export default function Jaded() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen || selectedDress ? 'hidden' : ''
-    return () => {
+    const previousOverflow = document.body.style.overflow
+
+    if (menuOpen || selectedDress) {
+      document.body.style.overflow = 'hidden'
+    } else {
       document.body.style.overflow = ''
+    }
+
+    return () => {
+      document.body.style.overflow = previousOverflow
     }
   }, [menuOpen, selectedDress])
 
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [menuOpen])
+
   const navigateTo = (page: Page, sectionId?: string, filter?: DressFilter) => {
-    setCurrentPage(page)
     setMenuOpen(false)
     if (filter) setDressFilter(filter)
+    setCurrentPage(page)
 
-    setTimeout(() => {
-      if (sectionId) {
-        const el = document.getElementById(sectionId)
-        if (el) {
-          const navHeight = 80
-          const y = el.getBoundingClientRect().top + window.pageYOffset - navHeight
-          window.scrollTo({
-            top: y,
-            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-          })
-        }
-      } else {
-        window.scrollTo({
-          top: 0,
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        })
-      }
-    }, 150)
+    if (sectionId) {
+      window.requestAnimationFrame(() => {
+        const element = document.getElementById(sectionId)
+        if (!element) return
+
+        const navHeight = 80
+        const y = element.getBoundingClientRect().top + window.scrollY - navHeight
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
+        window.scrollTo({ top: y, behavior })
+      })
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      })
+    }
   }
 
   const openProduct = (dress: Dress) => {
@@ -107,25 +124,49 @@ export default function Jaded() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-jc-ivory flex flex-col items-center justify-center cursor-pointer" onClick={() => setIsLoading(false)}>
+      <div
+        className="min-h-screen bg-jc-ivory flex flex-col items-center justify-center cursor-pointer"
+        onClick={() => setIsLoading(false)}
+      >
         <div className="relative flex flex-col items-center w-full px-4">
           <div className="relative px-8 pb-8">
-            <TiaraIcon className="w-12 h-6 md:w-16 md:h-8 text-jc-rose absolute left-8 sm:left-9 -top-5 md:-top-7 opacity-0 animate-[fadeIn_1s_ease-in_2s_forwards]" />
+            <TiaraIcon className="w-12 h-6 md:w-16 md:h-8 text-jc-rose absolute left-8 sm:left-9 -top-5 md:-top-7 opacity-0 animate-[fadeIn_0.7s_ease-in_0.4s_forwards]" />
             <div className="overflow-hidden">
-              <h1 className="font-cursive font-bold text-7xl sm:text-8xl md:text-9xl text-jc-rose tracking-wide animate-[slideIn_2s_ease-out_forwards]">
+              <h1 className="preloader-word font-cursive font-bold text-7xl sm:text-8xl md:text-9xl text-jc-rose tracking-wide">
                 Jaded
               </h1>
             </div>
           </div>
         </div>
+
         <style>{`
           @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(6px) rotate(-8deg); }
+            to { opacity: 1; transform: translateY(0) rotate(-8deg); }
           }
-          @keyframes slideIn {
-            0% { transform: translateY(100%); opacity: 0; }
-            100% { transform: translateY(0); opacity: 1; }
+          .preloader-word {
+            display: inline-block;
+            width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid currentColor;
+            animation:
+              writeJaded 1.25s steps(5, end) 0.15s forwards,
+              caretBlink 0.7s step-end 3;
+          }
+          @keyframes writeJaded {
+            from { width: 0; }
+            to { width: 5ch; }
+          }
+          @keyframes caretBlink {
+            50% { border-color: transparent; }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .preloader-word {
+              width: 5ch;
+              animation: none;
+              border-right: 0;
+            }
           }
         `}</style>
       </div>
@@ -163,13 +204,21 @@ export default function Jaded() {
         .jc-thumbs .swiper-slide-thumb-active { opacity: 1; outline: 1.5px solid #C9A0A0; outline-offset: -1.5px; }
       `}</style>
 
-      <nav className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || currentPage !== 'home'
-          ? 'bg-jc-ivory/95 backdrop-blur-md border-b border-jc-rose/20 py-2 md:py-3 shadow-sm'
-          : 'bg-transparent py-4 md:py-6'
-      }`}>
+      <nav
+        aria-label="Main navigation"
+        className={`fixed inset-x-0 top-0 z-[70] transition-all duration-500 ${
+          scrolled || currentPage !== 'home'
+            ? 'bg-jc-ivory/95 backdrop-blur-md border-b border-jc-rose/20 py-2 md:py-3 shadow-sm'
+            : 'bg-transparent py-4 md:py-6'
+        }`}
+      >
         <div className="mx-auto max-w-7xl px-4 md:px-6 flex items-center justify-between">
-          <button onClick={() => navigateTo('home')} className="relative flex flex-col items-center group shrink-0">
+          <button
+            type="button"
+            onClick={() => navigateTo('home')}
+            className="relative flex flex-col items-center group shrink-0"
+            aria-label="Jaded home"
+          >
             <TiaraIcon className="w-8 h-4 md:w-10 md:h-5 text-jc-rose absolute left-1/2 -translate-x-1/2 -top-3 md:-top-4 transition-transform" />
             <span className="font-cursive text-3xl sm:text-4xl md:text-5xl text-jc-rose mt-2 tracking-wide">Jaded</span>
           </button>
@@ -177,23 +226,23 @@ export default function Jaded() {
           <div className={`hidden md:flex items-center gap-6 lg:gap-8 text-xs font-semibold tracking-[0.15em] uppercase transition-colors duration-500 ${
             scrolled || currentPage !== 'home' ? 'text-jc-charcoal' : 'text-white drop-shadow-md'
           }`}>
-            <button onClick={() => navigateTo('home')} className="hover:text-jc-rose transition-colors duration-300 py-2">Home</button>
+            <button type="button" onClick={() => navigateTo('home')} className="hover:text-jc-rose transition-colors duration-300 py-2">Home</button>
 
             <div className="relative group flex items-center">
-              <button onClick={() => navigateTo('dresses')} className="hover:text-jc-rose transition-colors duration-300 flex items-center gap-1 py-2">
+              <button type="button" onClick={() => navigateTo('dresses')} className="hover:text-jc-rose transition-colors duration-300 flex items-center gap-1 py-2">
                 Jaded Luxury Dresses
               </button>
               <div className="absolute top-full left-0 w-48 bg-white border border-jc-rose/20 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col mt-1">
-                <button onClick={() => navigateTo('dresses', undefined, 'Short')} className="px-6 py-4 text-left text-xs text-jc-charcoal hover:bg-jc-ivory hover:text-jc-rose transition-colors duration-300 border-b border-jc-rose/10">Short Dresses</button>
-                <button onClick={() => navigateTo('dresses', undefined, 'Long')} className="px-6 py-4 text-left text-xs text-jc-charcoal hover:bg-jc-ivory hover:text-jc-rose transition-colors duration-300 border-b border-jc-rose/10">Long Dresses</button>
-                <button onClick={() => navigateTo('dresses', undefined, 'Wedding')} className="px-6 py-4 text-left text-xs text-jc-charcoal hover:bg-jc-ivory hover:text-jc-rose transition-colors duration-300">Wedding Dresses</button>
+                <button type="button" onClick={() => navigateTo('dresses', undefined, 'Short')} className="px-6 py-4 text-left text-xs text-jc-charcoal hover:bg-jc-ivory hover:text-jc-rose transition-colors duration-300 border-b border-jc-rose/10">Short Dresses</button>
+                <button type="button" onClick={() => navigateTo('dresses', undefined, 'Long')} className="px-6 py-4 text-left text-xs text-jc-charcoal hover:bg-jc-ivory hover:text-jc-rose transition-colors duration-300 border-b border-jc-rose/10">Long Dresses</button>
+                <button type="button" onClick={() => navigateTo('dresses', undefined, 'Wedding')} className="px-6 py-4 text-left text-xs text-jc-charcoal hover:bg-jc-ivory hover:text-jc-rose transition-colors duration-300">Wedding Dresses</button>
               </div>
             </div>
 
-            <button onClick={() => navigateTo('cars')} className="hover:text-jc-rose transition-colors duration-300 py-2">Jaded Car Rentals</button>
-            <button onClick={() => navigateTo('gallery')} className={`hover:text-jc-rose transition-colors duration-300 py-2 ${currentPage === 'gallery' ? 'text-jc-rose' : ''}`}>Gallery</button>
-            <button onClick={() => navigateTo('why-us')} className={`hover:text-jc-rose transition-colors duration-300 py-2 ${currentPage === 'why-us' ? 'text-jc-rose' : ''}`}>Why Us</button>
-            <button onClick={() => navigateTo('contact')} className={`hover:text-jc-rose transition-colors duration-300 py-2 ${currentPage === 'contact' ? 'text-jc-rose' : ''}`}>Contact</button>
+            <button type="button" onClick={() => navigateTo('cars')} className="hover:text-jc-rose transition-colors duration-300 py-2">Jaded Car Rentals</button>
+            <button type="button" onClick={() => navigateTo('gallery')} className={`hover:text-jc-rose transition-colors duration-300 py-2 ${currentPage === 'gallery' ? 'text-jc-rose' : ''}`}>Gallery</button>
+            <button type="button" onClick={() => navigateTo('why-us')} className={`hover:text-jc-rose transition-colors duration-300 py-2 ${currentPage === 'why-us' ? 'text-jc-rose' : ''}`}>Why Us</button>
+            <button type="button" onClick={() => navigateTo('contact')} className={`hover:text-jc-rose transition-colors duration-300 py-2 ${currentPage === 'contact' ? 'text-jc-rose' : ''}`}>Contact</button>
           </div>
 
           <a
@@ -210,30 +259,38 @@ export default function Jaded() {
           </a>
 
           <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className={`md:hidden p-2 transition-colors duration-500 ${
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className={`relative z-[80] md:hidden p-2 transition-colors duration-500 ${
               scrolled || currentPage !== 'home' ? 'text-jc-charcoal' : 'text-white drop-shadow-md'
             }`}
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
         {menuOpen && (
-          <div className="md:hidden fixed inset-0 top-[60px] bg-jc-ivory z-40 overflow-y-auto smooth-scroll transition-all duration-500">
+          <div
+            id="mobile-navigation"
+            role="navigation"
+            aria-label="Mobile navigation"
+            className="md:hidden fixed inset-x-0 top-[60px] bottom-0 z-[75] bg-jc-ivory overflow-y-auto overscroll-contain smooth-scroll transition-all duration-300"
+          >
             <div className="px-6 py-8 flex flex-col gap-6 min-h-full">
-              <button onClick={() => navigateTo('home')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Home</button>
+              <button type="button" onClick={() => navigateTo('home')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Home</button>
               <div className="flex flex-col gap-2">
                 <span className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-2">Jaded Luxury Dresses</span>
-                <button onClick={() => navigateTo('dresses', undefined, 'Short')} className="text-left text-xs font-medium tracking-widest uppercase text-jc-charcoal/60 pl-4 py-3 border-b border-jc-rose/10">Short Dresses</button>
-                <button onClick={() => navigateTo('dresses', undefined, 'Long')} className="text-left text-xs font-medium tracking-widest uppercase text-jc-charcoal/60 pl-4 py-3 border-b border-jc-rose/10">Long Dresses</button>
-                <button onClick={() => navigateTo('dresses', undefined, 'Wedding')} className="text-left text-xs font-medium tracking-widest uppercase text-jc-charcoal/60 pl-4 py-3 border-b border-jc-rose/10">Wedding Dresses</button>
+                <button type="button" onClick={() => navigateTo('dresses', undefined, 'Short')} className="text-left text-xs font-medium tracking-widest uppercase text-jc-charcoal/60 pl-4 py-3 border-b border-jc-rose/10">Short Dresses</button>
+                <button type="button" onClick={() => navigateTo('dresses', undefined, 'Long')} className="text-left text-xs font-medium tracking-widest uppercase text-jc-charcoal/60 pl-4 py-3 border-b border-jc-rose/10">Long Dresses</button>
+                <button type="button" onClick={() => navigateTo('dresses', undefined, 'Wedding')} className="text-left text-xs font-medium tracking-widest uppercase text-jc-charcoal/60 pl-4 py-3 border-b border-jc-rose/10">Wedding Dresses</button>
               </div>
-              <button onClick={() => navigateTo('cars')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Jaded Car Rentals</button>
-              <button onClick={() => navigateTo('gallery')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Gallery</button>
-              <button onClick={() => navigateTo('why-us')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Why Us</button>
-              <button onClick={() => navigateTo('contact')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Contact</button>
+              <button type="button" onClick={() => navigateTo('cars')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Jaded Car Rentals</button>
+              <button type="button" onClick={() => navigateTo('gallery')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Gallery</button>
+              <button type="button" onClick={() => navigateTo('why-us')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Why Us</button>
+              <button type="button" onClick={() => navigateTo('contact')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Contact</button>
               <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="mt-4 bg-jc-rose text-white px-6 py-4 rounded-full text-xs font-bold tracking-widest uppercase text-center shadow-lg">
                 Book Fitting
               </a>
@@ -360,11 +417,11 @@ export default function Jaded() {
         </div>
       </footer>
 
-      <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50">
-        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 md:gap-3 bg-jc-rose text-white pl-5 pr-3 md:pl-6 md:pr-4 py-2.5 md:py-3 rounded-full shadow-2xl hover:bg-[#C28F8F] hover:scale-105 transition-all duration-300">
-          <span className="text-[11px] md:text-xs font-bold tracking-widest uppercase">Book Fitting</span>
-          <div className="w-7 h-7 md:w-8 md:h-8 bg-white/20 rounded-full flex items-center justify-center">
-            <MessageCircle size={14} />
+      <div className="fixed bottom-3 right-3 md:bottom-5 md:right-5 z-50">
+        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-1.5 md:gap-2 bg-jc-rose text-white pl-3 pr-2 md:pl-4 md:pr-3 py-1.5 md:py-2 rounded-full shadow-2xl hover:bg-[#C28F8F] hover:scale-105 transition-all duration-300">
+          <span className="text-[9px] md:text-[10px] font-bold tracking-widest uppercase">Book Fitting</span>
+          <div className="w-6 h-6 md:w-7 md:h-7 bg-white/20 rounded-full flex items-center justify-center">
+            <MessageCircle size={12} />
           </div>
         </a>
       </div>
