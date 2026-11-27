@@ -63,12 +63,7 @@ export default function Jaded() {
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
-
-    if (menuOpen || selectedDress) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
+    document.body.style.overflow = menuOpen || selectedDress ? 'hidden' : ''
 
     return () => {
       document.body.style.overflow = previousOverflow
@@ -103,10 +98,9 @@ export default function Jaded() {
         window.scrollTo({ top: y, behavior })
       })
     } else {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-      window.requestAnimationFrame(() => {
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-      })
+      const scrollToTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      scrollToTop()
+      window.requestAnimationFrame(() => window.requestAnimationFrame(scrollToTop))
     }
   }
 
@@ -124,48 +118,67 @@ export default function Jaded() {
 
   if (isLoading) {
     return (
-      <div
-        className="min-h-screen bg-jc-ivory flex flex-col items-center justify-center cursor-pointer"
-        onClick={() => setIsLoading(false)}
-      >
-        <div className="relative flex flex-col items-center w-full px-4">
-          <div className="relative px-8 pb-8">
-            <TiaraIcon className="w-12 h-6 md:w-16 md:h-8 text-jc-rose absolute left-8 sm:left-9 -top-5 md:-top-7 opacity-0 animate-[fadeIn_0.7s_ease-in_0.4s_forwards]" />
-            <div className="overflow-hidden">
-              <h1 className="preloader-word font-cursive font-bold text-7xl sm:text-8xl md:text-9xl text-jc-rose tracking-wide">
+      <div className="min-h-screen bg-jc-ivory flex flex-col items-center justify-center">
+        <div className="relative flex items-center justify-center w-full px-4">
+          <div className="relative w-[min(88vw,26rem)]">
+            <TiaraIcon className="preloader-tiara absolute left-[15%] -top-5 w-12 h-6 md:w-16 md:h-8 text-jc-rose" />
+            <svg
+              className="block w-full h-auto overflow-visible"
+              viewBox="0 0 420 150"
+              role="img"
+              aria-label="Jaded"
+            >
+              <text
+                x="210"
+                y="118"
+                textAnchor="middle"
+                className="preloader-handwriting"
+              >
                 Jaded
-              </h1>
-            </div>
+              </text>
+            </svg>
           </div>
         </div>
 
         <style>{`
-          @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px) rotate(-8deg); }
-            to { opacity: 1; transform: translateY(0) rotate(-8deg); }
+          .preloader-handwriting {
+            font-family: cursive;
+            font-size: 110px;
+            font-weight: 700;
+            fill: transparent;
+            stroke: #C9A0A0;
+            stroke-width: 1.6px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 520;
+            stroke-dashoffset: 520;
+            animation: writeJaded 2.3s ease-in-out 0.2s forwards, fillJaded 0.35s ease 2.05s forwards;
           }
-          .preloader-word {
-            display: inline-block;
-            width: 0;
-            overflow: hidden;
-            white-space: nowrap;
-            border-right: 2px solid currentColor;
-            animation:
-              writeJaded 1.25s steps(5, end) 0.15s forwards,
-              caretBlink 0.7s step-end 3;
+          .preloader-tiara {
+            transform-origin: center;
+            transform: rotate(-8deg);
+            opacity: 0;
+            animation: crownAppear 0.65s ease-out 0.25s forwards;
           }
           @keyframes writeJaded {
-            from { width: 0; }
-            to { width: 5ch; }
+            to { stroke-dashoffset: 0; }
           }
-          @keyframes caretBlink {
-            50% { border-color: transparent; }
+          @keyframes fillJaded {
+            to { fill: #C9A0A0; }
+          }
+          @keyframes crownAppear {
+            from { opacity: 0; translate: 0 5px; }
+            to { opacity: 1; translate: 0 0; }
           }
           @media (prefers-reduced-motion: reduce) {
-            .preloader-word {
-              width: 5ch;
+            .preloader-handwriting {
+              stroke-dashoffset: 0;
+              fill: #C9A0A0;
               animation: none;
-              border-right: 0;
+            }
+            .preloader-tiara {
+              opacity: 1;
+              animation: none;
             }
           }
         `}</style>
@@ -206,7 +219,8 @@ export default function Jaded() {
 
       <nav
         aria-label="Main navigation"
-        className={`fixed inset-x-0 top-0 z-[70] transition-all duration-500 ${
+        style={{ zIndex: 10000 }}
+        className={`fixed inset-x-0 top-0 transition-all duration-500 ${
           scrolled || currentPage !== 'home'
             ? 'bg-jc-ivory/95 backdrop-blur-md border-b border-jc-rose/20 py-2 md:py-3 shadow-sm'
             : 'bg-transparent py-4 md:py-6'
@@ -261,7 +275,8 @@ export default function Jaded() {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className={`relative z-[80] md:hidden p-2 transition-colors duration-500 ${
+            style={{ position: 'relative', zIndex: 10002 }}
+            className={`md:hidden p-2 transition-colors duration-500 ${
               scrolled || currentPage !== 'home' ? 'text-jc-charcoal' : 'text-white drop-shadow-md'
             }`}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -277,7 +292,8 @@ export default function Jaded() {
             id="mobile-navigation"
             role="navigation"
             aria-label="Mobile navigation"
-            className="md:hidden fixed inset-x-0 top-[60px] bottom-0 z-[75] bg-jc-ivory overflow-y-auto overscroll-contain smooth-scroll transition-all duration-300"
+            style={{ zIndex: 10001 }}
+            className="md:hidden fixed inset-x-0 top-[60px] bottom-0 bg-jc-ivory overflow-y-auto overscroll-contain smooth-scroll"
           >
             <div className="px-6 py-8 flex flex-col gap-6 min-h-full">
               <button type="button" onClick={() => navigateTo('home')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Home</button>
