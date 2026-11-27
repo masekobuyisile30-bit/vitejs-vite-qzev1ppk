@@ -409,31 +409,36 @@ export default function Jaded() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-jc-ivory flex flex-col items-center justify-center cursor-pointer" onClick={() => setIsLoading(false)}>
-        <div className="relative px-8 pt-10 pb-8">
-          <h1 aria-label="Jaded" className="whitespace-nowrap font-cursive text-7xl sm:text-8xl md:text-9xl font-bold text-jc-rose tracking-wide leading-none" style={{ fontFamily: 'Tangerine, cursive' }}>
-            <span className="relative inline-block">
-              <TiaraIcon className="preloader-tiara absolute left-1/2 -translate-x-1/2 -top-[0.38em] w-[0.62em] h-[0.31em] -rotate-[8deg] text-jc-rose opacity-0 animate-[fadeIn_0.45s_ease-out_1.5s_forwards]" />
-              <span className="preloader-letter" style={{ animationDelay: '0s' }}>J</span>
-            </span>
-            <span className="preloader-letter" style={{ animationDelay: '0.26s' }}>a</span>
-            <span className="preloader-letter" style={{ animationDelay: '0.52s' }}>d</span>
-            <span className="preloader-letter" style={{ animationDelay: '0.78s' }}>e</span>
-            <span className="preloader-letter" style={{ animationDelay: '1.04s' }}>d</span>
-          </h1>
+        <div className="relative flex items-center justify-center pt-10 pb-8" style={{ width: 'min(88vw, 560px)' }}>
+          <TiaraIcon className="preloader-tiara absolute left-[36%] top-[18%] w-[10%] h-auto -rotate-[8deg] text-jc-rose opacity-0 animate-[fadeIn_0.45s_ease-out_1.5s_forwards]" />
+          <svg role="img" aria-label="Jaded" viewBox="0 0 600 180" className="block w-full overflow-visible">
+            <text x="50%" y="135" textAnchor="middle" className="preloader-writing" style={{ fontFamily: 'Tangerine, cursive', fontSize: 140, fontWeight: 400 }}>
+              Jaded
+            </text>
+          </svg>
         </div>
         <style>{`
           @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
           }
-          @keyframes writeLetter {
-            0% { clip-path: inset(0 100% 0 0); opacity: 0.65; }
-            100% { clip-path: inset(0 0 0 0); opacity: 1; }
+          @keyframes writeWord {
+            0% { stroke-dashoffset: 3200; fill: transparent; }
+            84% { fill: transparent; }
+            100% { stroke-dashoffset: 0; fill: #C9A0A0; }
           }
-          .preloader-letter { display: inline-block; clip-path: inset(0 100% 0 0); animation: writeLetter 0.42s cubic-bezier(0.45, 0, 0.25, 1) forwards; }
+          .preloader-writing {
+            fill: transparent;
+            stroke: #C9A0A0;
+            stroke-width: 0.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 3200;
+            stroke-dashoffset: 3200;
+            animation: writeWord 2.35s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+          }
           @media (prefers-reduced-motion: reduce) {
-            .preloader-letter { clip-path: none; animation: none; opacity: 1; }
-            .preloader-letter + .preloader-letter { animation: none; }
+            .preloader-writing { animation: none; stroke: none; fill: #C9A0A0; }
             .preloader-tiara { animation: none !important; opacity: 1 !important; }
           }
         `}</style>
