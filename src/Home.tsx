@@ -52,7 +52,6 @@ export default function HomeSection({
                   WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%)',
                 }}
               />
-
               <div className="absolute inset-0 bg-[#1C1512]/15 z-10" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#1C1512]/60 via-[#1C1512]/25 to-transparent md:from-[#1C1512]/55 md:via-[#1C1512]/20 z-10" />
               <div
@@ -72,15 +71,12 @@ export default function HomeSection({
                     Luxury rentals and custom-made dresses
                   </span>
                 </div>
-
                 <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-serif text-white leading-[0.95] mb-4 md:mb-6 drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
                   Rent Elegance. <br /> Rent <span className="text-[#FFB3C1] drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">Jaded.</span>
                 </h1>
-
                 <p className="text-sm sm:text-base md:text-lg text-white/90 mb-8 md:mb-10 font-light tracking-wide drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)] max-w-md">
                   Step into a world of elegance. Rent luxury designer gowns or commission a custom piece for your unforgettable moments.
                 </p>
-
                 <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
                   <button
                     onClick={() => navigateTo('dresses')}
@@ -138,9 +134,11 @@ export default function HomeSection({
                 modules={[Navigation, Pagination, Autoplay]}
                 navigation
                 pagination={{ clickable: true }}
-                autoplay={{ delay: 5000, disableOnInteraction: true }}
-                spaceBetween={20}
-                slidesPerView={1.15}
+                autoplay={{ delay: 4000, disableOnInteraction: false }}
+                loop
+                speed={600}
+                spaceBetween={16}
+                slidesPerView={1}
                 breakpoints={{
                   640: { slidesPerView: 2, spaceBetween: 24 },
                   1024: { slidesPerView: 3, spaceBetween: 28 },
@@ -275,3 +273,4 @@ export default function HomeSection({
     </>
   )
 }
+``
