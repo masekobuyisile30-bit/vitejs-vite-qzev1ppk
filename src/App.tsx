@@ -888,7 +888,7 @@ export default function Jaded() {
                   <Mail size={24} />
                 </div>
                 <h3 className="font-serif text-xl text-jc-charcoal mb-1">Email Us</h3>
-                <p className="text-sm text-jc-charcoal/50">info@jadedcouture.com</p>
+                <p className="text-sm text-jc-charcoal/50">couturejaded@gmail.com</p>
               </a>
             </div>
 
@@ -903,7 +903,7 @@ export default function Jaded() {
                 <a href={`${WHATSAPP}?text=${encodeURIComponent('Hi Jaded, I would like to leave a message.')}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-jc-rose text-white px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-[#C28F8F] transition-all duration-300 shadow-md">
                   <MessageCircle size={16} /> Send via WhatsApp
                 </a>
-                <a href="mailto:info@jadedcouture.com?subject=Website Enquiry" className="flex items-center justify-center gap-2 border border-jc-rose text-jc-rose px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-jc-rose hover:text-white transition-all duration-300">
+                <a href="mailto:couturejaded@gmail.com?subject=Website Enquiry" className="flex items-center justify-center gap-2 border border-jc-rose text-jc-rose px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-jc-rose hover:text-white transition-all duration-300">
                   <Send size={16} /> Send via Email
                 </a>
               </div>
@@ -989,7 +989,7 @@ export default function Jaded() {
           <div className="flex gap-6">
             <a href="https://www.instagram.com/jadedcoutureofficial/" target="_blank" rel="noopener noreferrer" aria-label="Jaded Couture Official on Instagram" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><InstagramMark size={20} /></a>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><MessageCircle size={20} /></a>
-            <a href="mailto:info@jadedcouture.com" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><Mail size={20} /></a>
+            <a href="mailto:couturejaded@gmail.com" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><Mail size={20} /></a>
           </div>
           <div className="text-sm text-jc-ivory/50 text-center md:text-right flex flex-col gap-1">
             <p>© 2026 Jaded. All rights reserved.</p>
