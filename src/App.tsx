@@ -905,7 +905,7 @@ export default function Jaded() {
                 <a href={`${WHATSAPP}?text=${encodeURIComponent('Hi Jaded, I would like to leave a message.')}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-jc-rose text-white px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-[#C28F8F] transition-all duration-300 shadow-md">
                   <MessageCircle size={16} /> Send via WhatsApp
                 </a>
-                <a href="mailto:couturejaded@gmail.com?subject=Website Enquiry" className="flex items-center justify-center gap-2 border border-jc-rose text-jc-rose px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-jc-rose hover:text-white transition-all duration-300">
+                <a href="mailto:info@jadedcouture.com?subject=Website Enquiry" className="flex items-center justify-center gap-2 border border-jc-rose text-jc-rose px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-jc-rose hover:text-white transition-all duration-300">
                   <Send size={16} /> Send via Email
                 </a>
               </div>
