@@ -93,7 +93,7 @@ const dressSeeds: DressSeed[] = [
   { 
     slug: 'black-swan', 
     name: 'Black Swan', 
-    price: 'R5,000', 
+    price: 'R4,500', 
     length: 'Long', 
     sizes: ['M'], 
     images: [
