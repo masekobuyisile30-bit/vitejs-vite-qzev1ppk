@@ -890,7 +890,7 @@ export default function Jaded() {
                   <Mail size={24} />
                 </div>
                 <h3 className="font-serif text-xl text-jc-charcoal mb-1">Email Us</h3>
-                <p className="text-sm text-jc-charcoal/50">couture.jaded@gmail.com</p>
+                <p className="text-sm text-jc-charcoal/50">info@jadedcouture.com</p>
               </a>
             </div>
 
