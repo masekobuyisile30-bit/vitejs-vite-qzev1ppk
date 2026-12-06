@@ -124,7 +124,7 @@ export const dressSeeds: DressSeed[] = [
     name: 'Jadè Privèe',
     price: 'R6,000',
     length: 'Long',
-    sizes: ['M', 'L'],
+    sizes: ['S', 'M', 'L'],
     images: [
       'https://res.cloudinary.com/enizzbs6/image/upload/v1795718893/c5c2da68-b896-4230-af1f-63a95c175b95.jpg',
       'https://res.cloudinary.com/enizzbs6/image/upload/v1795788788/86d498f3-df4c-4bca-b48d-1cb3257ed942.jpg',
