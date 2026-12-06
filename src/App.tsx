@@ -6,7 +6,7 @@ import { Navigation, Pagination, Thumbs, Autoplay } from 'swiper/modules'
 import type { Swiper as SwiperType } from 'swiper'
 import 'swiper/css/bundle'
 
-const WHATSAPP = 'https://wa.me/27691453301'
+const WHATSAPP = 'https://wa.me/27758049136'
 const HERO_VIDEO = 'https://res.cloudinary.com/enizzbs6/video/upload/v1795411414/IMG_1473.mp4'
 const POSTER_IMAGE = 'https://res.cloudinary.com/enizzbs6/video/upload/v1795411414/IMG_1473.jpg' 
 const ATELIER_IMAGE = 'https://res.cloudinary.com/enizzbs6/image/upload/v1795732704/IMG_1227.jpg'
@@ -54,7 +54,9 @@ type DressSeed = {
 }
 
 const dressSeeds: DressSeed[] = [
-  // ---- SHORT (1) ----
+  // ---- SHORT (2) ----
+  { slug: 'jaded-monroe', name: 'Jaded Monroe', price: 'R2,500', length: 'Short', sizes: ['M', 'L', 'XL'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1796464831/fb26a2ef-4ab8-4824-908b-9bbeadb6b6b4.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1796464831/e8705f6d-e0de-4ff0-8b0b-d8f688388252.jpg'] },
+
   { 
     slug: 'baby-belle', 
     name: 'Baby Belle', 
@@ -93,7 +95,7 @@ const dressSeeds: DressSeed[] = [
   { 
     slug: 'black-swan', 
     name: 'Black Swan', 
-    price: 'R4,500', 
+    price: 'R5,000', 
     length: 'Long', 
     sizes: ['M'], 
     images: [
@@ -120,8 +122,8 @@ const dressSeeds: DressSeed[] = [
     length: 'Long', 
     sizes: ['XS'], 
     images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795717697/IMG_3643.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795717686/IMG_3642_2.jpg'
+      'https://res.cloudinary.com/enizzbs6/image/upload/v1796464830/cbd2797d-546e-4e7b-bb48-e8c24c356c3b.jpg',
+      'https://res.cloudinary.com/enizzbs6/image/upload/v1796464830/0f06cd54-15f6-4533-90d4-6650865e16bb.jpg'
     ] 
   },
   { slug: 'jade-eclipse', name: 'Jadè Eclipse', price: 'R4,000', length: 'Long', sizes: ['S', 'M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795717790/476529c6-f964-4d1a-b12a-f4fa68c0c1cd.jpg'] },
@@ -204,8 +206,8 @@ const dressSeeds: DressSeed[] = [
     length: 'Long', 
     sizes: ['S'], 
     images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795720032/IMG_3713.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795720017/IMG_3712.jpg'
+      'https://res.cloudinary.com/enizzbs6/image/upload/v1796464830/6064f269-de86-4268-a5c6-b55e0d4fdabc.jpg',
+      'https://res.cloudinary.com/enizzbs6/image/upload/v1796464831/7aabaf38-cbf0-43b2-a2fd-3bec8163ff12.jpg'
     ] 
   },
   { 
@@ -216,8 +218,8 @@ const dressSeeds: DressSeed[] = [
     sizes: ['S'], 
     style: 'Green dress',
     images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795720182/IMG_3720.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795720174/IMG_3721.jpg'
+      'https://res.cloudinary.com/enizzbs6/image/upload/v1796544106/2c9c48cf-d4a7-4924-8832-8f4d857f4f5c.jpg',
+      'https://res.cloudinary.com/enizzbs6/image/upload/v1796544106/7d2c18ae-6f7d-4db6-bf36-778096c9c6f9.jpg'
     ] 
   },
   { 
@@ -256,7 +258,7 @@ const dressSeeds: DressSeed[] = [
   },
   { slug: 'velvet-amour', name: 'Velvet Amour', price: 'R4,500', length: 'Long', sizes: ['M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795710399/IMG_3700.jpg'] },
   { slug: 'vivienna', name: 'Vivienna', price: 'R3,000', length: 'Long', sizes: ['M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795720650/b32be5f7-6683-49d1-afb8-d174d35fdede.jpg'] },
-  { slug: 'scarlett-empress', name: 'Scarlett Empress', price: 'R5,000', length: 'Long', sizes: ['S', 'M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795788955/IMG_1251.jpg'] },
+  { slug: 'scarlett-empress', name: 'Scarlett Empress', price: 'R5,000', length: 'Long', sizes: ['S', 'M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1796464830/ab322714-1045-4eb3-ae8a-9f81e9621f2e.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1796464829/59a9b1a8-6534-4848-a405-0252572e01bf.jpg'] },
 ]
 
 const DEFAULT_DESC = 'A beautiful silhouette crafted for an unforgettable moment.'
@@ -880,15 +882,15 @@ export default function Jaded() {
                   <Phone size={24} />
                 </div>
                 <h3 className="font-serif text-xl text-jc-charcoal mb-1">WhatsApp Us</h3>
-                <p className="text-sm text-jc-charcoal/50">+27 69 145 3301</p>
+                <p className="text-sm text-jc-charcoal/50">+27 75 804 9136</p>
               </a>
 
-              <a href="mailto:couturejaded@gmail.com" className="group bg-white p-8 border border-jc-rose/20 shadow-sm hover:shadow-lg transition-all duration-500 flex flex-col items-center justify-center">
+              <a href="mailto:info@jadedcouture.com" className="group bg-white p-8 border border-jc-rose/20 shadow-sm hover:shadow-lg transition-all duration-500 flex flex-col items-center justify-center">
                 <div className="w-14 h-14 rounded-full bg-jc-ivory flex items-center justify-center text-jc-rose mb-4 group-hover:bg-jc-rose group-hover:text-white transition-colors duration-300">
                   <Mail size={24} />
                 </div>
                 <h3 className="font-serif text-xl text-jc-charcoal mb-1">Email Us</h3>
-                <p className="text-sm text-jc-charcoal/50">couturejaded@gmail.com</p>
+                <p className="text-sm text-jc-charcoal/50">info@jadedcouture.com</p>
               </a>
             </div>
 
@@ -903,7 +905,7 @@ export default function Jaded() {
                 <a href={`${WHATSAPP}?text=${encodeURIComponent('Hi Jaded, I would like to leave a message.')}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-jc-rose text-white px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-[#C28F8F] transition-all duration-300 shadow-md">
                   <MessageCircle size={16} /> Send via WhatsApp
                 </a>
-                <a href="mailto:couturejaded@gmail.com?subject=Website Enquiry" className="flex items-center justify-center gap-2 border border-jc-rose text-jc-rose px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-jc-rose hover:text-white transition-all duration-300">
+                <a href="mailto:info@jadedcouture.com?subject=Website Enquiry" className="flex items-center justify-center gap-2 border border-jc-rose text-jc-rose px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-jc-rose hover:text-white transition-all duration-300">
                   <Send size={16} /> Send via Email
                 </a>
               </div>
@@ -989,7 +991,7 @@ export default function Jaded() {
           <div className="flex gap-6">
             <a href="https://www.instagram.com/jadedcoutureofficial/" target="_blank" rel="noopener noreferrer" aria-label="Jaded Couture Official on Instagram" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><InstagramMark size={20} /></a>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><MessageCircle size={20} /></a>
-            <a href="mailto:couturejaded@gmail.com" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><Mail size={20} /></a>
+            <a href="mailto:info@jadedcouture.com" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><Mail size={20} /></a>
           </div>
           <div className="text-sm text-jc-ivory/50 text-center md:text-right flex flex-col gap-1">
             <p>© 2026 Jaded. All rights reserved.</p>
