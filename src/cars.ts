@@ -15,7 +15,7 @@ export const cars = [
   {
     id: 1,
     name: 'Porsche 911 Carrera',
-    price: 'R4,000/day',
+    price: 'R5,000/day',
     desc: 'Experience pure driving excellence. An unforgettable entrance guaranteed.',
     images: PORSCHE_911_IMAGES,
   },
