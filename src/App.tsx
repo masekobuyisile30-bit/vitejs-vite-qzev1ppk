@@ -885,7 +885,7 @@ export default function Jaded() {
                 <p className="text-sm text-jc-charcoal/50">+27 75 804 9136</p>
               </a>
 
-              <a href="mailto:couturejaded@gmail.com" className="group bg-white p-8 border border-jc-rose/20 shadow-sm hover:shadow-lg transition-all duration-500 flex flex-col items-center justify-center">
+              <a href="mailto:info@jadedcouture.com" className="group bg-white p-8 border border-jc-rose/20 shadow-sm hover:shadow-lg transition-all duration-500 flex flex-col items-center justify-center">
                 <div className="w-14 h-14 rounded-full bg-jc-ivory flex items-center justify-center text-jc-rose mb-4 group-hover:bg-jc-rose group-hover:text-white transition-colors duration-300">
                   <Mail size={24} />
                 </div>
