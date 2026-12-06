@@ -991,7 +991,7 @@ export default function Jaded() {
           <div className="flex gap-6">
             <a href="https://www.instagram.com/jadedcoutureofficial/" target="_blank" rel="noopener noreferrer" aria-label="Jaded Couture Official on Instagram" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><InstagramMark size={20} /></a>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><MessageCircle size={20} /></a>
-            <a href="mailto:couture.jaded@gmail.com" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><Mail size={20} /></a>
+            <a href="mailto:info@jadedcouture.com" className="text-jc-ivory/70 hover:text-jc-rose transition-colors duration-300 p-1"><Mail size={20} /></a>
           </div>
           <div className="text-sm text-jc-ivory/50 text-center md:text-right flex flex-col gap-1">
             <p>© 2026 Jaded. All rights reserved.</p>
