@@ -55,7 +55,7 @@ type DressSeed = {
 
 const dressSeeds: DressSeed[] = [
   // ---- SHORT (2) ----
-  { slug: 'jaded-monroe', name: 'Jaded Monroe', price: 'R2,500', length: 'Short', sizes: ['M', 'L', 'XL'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1796464831/fb26a2ef-4ab8-4824-908b-9bbeadb6b6b4.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1796464831/e8705f6d-e0de-4ff0-8b0b-d8f688388252.jpg'] },
+  { slug: 'jaded-monroe', name: 'Jaded Monroe', price: 'R2,600', length: 'Short', sizes: ['M', 'L'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1796464831/fb26a2ef-4ab8-4824-908b-9bbeadb6b6b4.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1796464831/e8705f6d-e0de-4ff0-8b0b-d8f688388252.jpg'] },
 
   { 
     slug: 'baby-belle', 
