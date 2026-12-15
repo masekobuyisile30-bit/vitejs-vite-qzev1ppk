@@ -10,11 +10,17 @@ const WHATSAPP = 'https://wa.me/27758049136'
 const HERO_VIDEO = 'https://res.cloudinary.com/enizzbs6/video/upload/v1795411414/IMG_1473.mp4'
 const POSTER_IMAGE = 'https://res.cloudinary.com/enizzbs6/video/upload/v1795411414/IMG_1473.jpg' 
 const ATELIER_IMAGE = 'https://res.cloudinary.com/enizzbs6/image/upload/v1795732704/IMG_1227.jpg'
-const MAKEUP_PRICE = 'R1,500'
 const MAKEUP_IMAGES = [
   'https://res.cloudinary.com/enizzbs6/image/upload/v1797344330/b9739385-e939-48b2-8528-67047be68eaf.jpg',
   'https://res.cloudinary.com/enizzbs6/image/upload/v1797344330/cde2c52e-0305-4905-9467-4e031d9cc545.jpg',
 ]
+const MAKEUP_SERVICES = [
+  { name: 'Studio Call', price: 'R1,500', desc: 'Visit us at the studio for a tailored glam session.' },
+  { name: 'House Call', price: 'R2,000', desc: 'We come to your home, hotel, or venue.' },
+  { name: 'Bridal', price: 'R3,000', desc: 'Full bridal makeup designed for your big day.' },
+  { name: 'Trial Fee', price: 'R1,500', desc: 'Optional pre-event trial to perfect your look.' },
+]
+const MAKEUP_FROM_PRICE = 'From R1,500'
 const PORSCHE_911_IMAGES = [
   'https://res.cloudinary.com/enizzbs6/image/upload/v1795721096/8e1f494a-86e0-465c-a6d1-f261d706cedd.jpg',
   'https://res.cloudinary.com/enizzbs6/image/upload/v1795721083/e3e4891f-62c1-4a32-a662-5ab06c7b36ae.jpg',
@@ -516,7 +522,7 @@ export default function Jaded() {
                 <div>
                   <p className="text-jc-rose text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4">The Jaded Glam Studio</p>
                   <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-jc-charcoal mb-3 md:mb-4 leading-tight">The finishing touch to your Jaded look.</h2>
-                  <p className="text-jc-rose font-medium mb-4">{MAKEUP_PRICE}</p>
+                  <p className="text-jc-rose font-medium mb-4">{MAKEUP_FROM_PRICE}</p>
                   <p className="text-sm md:text-base text-jc-charcoal/60 font-light leading-relaxed mb-6 md:mb-8 max-w-md">
                     Soft glam, bridal artistry, and editorial looks — our makeup artists bring out your best features so you feel effortlessly radiant from first photo to final dance.
                   </p>
@@ -587,7 +593,6 @@ export default function Jaded() {
               <p className="text-jc-rose text-xs font-semibold tracking-widest uppercase mb-3 md:mb-4">The Jaded Glam Studio</p>
               <h1 className="font-serif text-3xl sm:text-4xl md:text-6xl text-jc-charcoal mb-3 md:mb-4">Makeup Artistry</h1>
               <div className="w-16 h-[1px] bg-jc-rose mx-auto mb-4" />
-              <p className="text-jc-rose font-medium text-lg md:text-xl mb-3">{MAKEUP_PRICE}</p>
               <p className="text-jc-charcoal/60 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
                 Whether it's your wedding day, a matric dance, or a milestone celebration — our artists tailor every look to your features, outfit, and the moment.
               </p>
@@ -599,6 +604,23 @@ export default function Jaded() {
                   <img src={img} alt={`Jaded makeup artistry ${i + 1}`} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" />
                 </div>
               ))}
+            </div>
+
+            {/* PRICING */}
+            <div className="mb-14 md:mb-20">
+              <div className="text-center mb-6 md:mb-8">
+                <h2 className="font-serif text-2xl md:text-3xl text-jc-charcoal mb-2">Pricing</h2>
+                <div className="w-12 h-[1px] bg-jc-rose mx-auto" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                {MAKEUP_SERVICES.map((service) => (
+                  <div key={service.name} className="bg-white p-6 border border-jc-rose/10 transition-all duration-300 hover:shadow-md text-center">
+                    <h3 className="font-serif text-lg md:text-xl text-jc-charcoal mb-1">{service.name}</h3>
+                    <p className="text-jc-rose font-medium text-xl mb-3">{service.price}</p>
+                    <p className="text-sm text-jc-charcoal/60 leading-relaxed">{service.desc}</p>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 mb-14 md:mb-20">
@@ -617,13 +639,12 @@ export default function Jaded() {
 
             <div className="bg-white p-8 md:p-12 border border-jc-rose/20 shadow-sm max-w-2xl mx-auto text-center">
               <h2 className="font-serif text-2xl md:text-3xl text-jc-charcoal mb-2">What's Included</h2>
-              <p className="text-jc-rose font-medium mb-6">{MAKEUP_PRICE}</p>
+              <p className="text-jc-charcoal/60 text-sm mb-6">All packages include:</p>
               <ul className="text-sm text-jc-charcoal/70 space-y-2 mb-8 text-left max-w-md mx-auto">
                 <li>• Skin prep and priming for long-lasting wear</li>
                 <li>• Custom colour matching for your outfit and undertones</li>
                 <li>• Lashes included</li>
                 <li>• Setting spray and touch-up guidance</li>
-                <li>• Optional trial session for bridal and special events</li>
               </ul>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a href={`${WHATSAPP}?text=${encodeURIComponent('Hi Jaded, I would like to enquire about makeup services.')}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-jc-rose text-white px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-[#C28F8F] transition-all duration-300 shadow-md">
