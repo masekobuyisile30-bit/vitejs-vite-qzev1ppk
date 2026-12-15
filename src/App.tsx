@@ -10,6 +10,7 @@ const WHATSAPP = 'https://wa.me/27758049136'
 const HERO_VIDEO = 'https://res.cloudinary.com/enizzbs6/video/upload/v1795411414/IMG_1473.mp4'
 const POSTER_IMAGE = 'https://res.cloudinary.com/enizzbs6/video/upload/v1795411414/IMG_1473.jpg' 
 const ATELIER_IMAGE = 'https://res.cloudinary.com/enizzbs6/image/upload/v1795732704/IMG_1227.jpg'
+const MAKEUP_PRICE = 'R1,500'
 const MAKEUP_IMAGES = [
   'https://res.cloudinary.com/enizzbs6/image/upload/v1797344330/b9739385-e939-48b2-8528-67047be68eaf.jpg',
   'https://res.cloudinary.com/enizzbs6/image/upload/v1797344330/cde2c52e-0305-4905-9467-4e031d9cc545.jpg',
@@ -514,7 +515,8 @@ export default function Jaded() {
                 </div>
                 <div>
                   <p className="text-jc-rose text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4">The Jaded Glam Studio</p>
-                  <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-jc-charcoal mb-4 md:mb-6 leading-tight">The finishing touch to your Jaded look.</h2>
+                  <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-jc-charcoal mb-3 md:mb-4 leading-tight">The finishing touch to your Jaded look.</h2>
+                  <p className="text-jc-rose font-medium mb-4">{MAKEUP_PRICE}</p>
                   <p className="text-sm md:text-base text-jc-charcoal/60 font-light leading-relaxed mb-6 md:mb-8 max-w-md">
                     Soft glam, bridal artistry, and editorial looks — our makeup artists bring out your best features so you feel effortlessly radiant from first photo to final dance.
                   </p>
@@ -585,6 +587,7 @@ export default function Jaded() {
               <p className="text-jc-rose text-xs font-semibold tracking-widest uppercase mb-3 md:mb-4">The Jaded Glam Studio</p>
               <h1 className="font-serif text-3xl sm:text-4xl md:text-6xl text-jc-charcoal mb-3 md:mb-4">Makeup Artistry</h1>
               <div className="w-16 h-[1px] bg-jc-rose mx-auto mb-4" />
+              <p className="text-jc-rose font-medium text-lg md:text-xl mb-3">{MAKEUP_PRICE}</p>
               <p className="text-jc-charcoal/60 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
                 Whether it's your wedding day, a matric dance, or a milestone celebration — our artists tailor every look to your features, outfit, and the moment.
               </p>
@@ -613,7 +616,8 @@ export default function Jaded() {
             </div>
 
             <div className="bg-white p-8 md:p-12 border border-jc-rose/20 shadow-sm max-w-2xl mx-auto text-center">
-              <h2 className="font-serif text-2xl md:text-3xl text-jc-charcoal mb-3">What's Included</h2>
+              <h2 className="font-serif text-2xl md:text-3xl text-jc-charcoal mb-2">What's Included</h2>
+              <p className="text-jc-rose font-medium mb-6">{MAKEUP_PRICE}</p>
               <ul className="text-sm text-jc-charcoal/70 space-y-2 mb-8 text-left max-w-md mx-auto">
                 <li>• Skin prep and priming for long-lasting wear</li>
                 <li>• Custom colour matching for your outfit and undertones</li>
