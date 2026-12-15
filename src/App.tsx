@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowRight, Menu, X, Star, MessageCircle, Mail, ChevronRight, ChevronLeft, Scissors, ShieldCheck, Heart, Gem, Phone, Send } from 'lucide-react'
+import { ArrowRight, Menu, X, Star, MessageCircle, Mail, ChevronRight, ChevronLeft, Scissors, ShieldCheck, Heart, Gem, Phone, Send, Sparkles } from 'lucide-react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, Pagination, Thumbs, Autoplay } from 'swiper/modules'
 import type { Swiper as SwiperType } from 'swiper'
@@ -10,6 +10,10 @@ const WHATSAPP = 'https://wa.me/27758049136'
 const HERO_VIDEO = 'https://res.cloudinary.com/enizzbs6/video/upload/v1795411414/IMG_1473.mp4'
 const POSTER_IMAGE = 'https://res.cloudinary.com/enizzbs6/video/upload/v1795411414/IMG_1473.jpg' 
 const ATELIER_IMAGE = 'https://res.cloudinary.com/enizzbs6/image/upload/v1795732704/IMG_1227.jpg'
+const MAKEUP_IMAGES = [
+  'https://res.cloudinary.com/enizzbs6/image/upload/v1797344330/b9739385-e939-48b2-8528-67047be68eaf.jpg',
+  'https://res.cloudinary.com/enizzbs6/image/upload/v1797344330/cde2c52e-0305-4905-9467-4e031d9cc545.jpg',
+]
 const PORSCHE_911_IMAGES = [
   'https://res.cloudinary.com/enizzbs6/image/upload/v1795721096/8e1f494a-86e0-465c-a6d1-f261d706cedd.jpg',
   'https://res.cloudinary.com/enizzbs6/image/upload/v1795721083/e3e4891f-62c1-4a32-a662-5ab06c7b36ae.jpg',
@@ -39,7 +43,7 @@ const InstagramMark = ({ size = 20 }: { size?: number }) => (
 )
 
 /* ------------------------------------------------------------------ */
-/*  THE 25 DRESSES - All Cloudinary links wired up!                    */
+/*  THE DRESSES - All Cloudinary links wired up!                       */
 /* ------------------------------------------------------------------ */
 type DressSeed = {
   slug: string
@@ -54,208 +58,30 @@ type DressSeed = {
 }
 
 const dressSeeds: DressSeed[] = [
-  // ---- SHORT (2) ----
   { slug: 'jaded-monroe', name: 'Jaded Monroe', price: 'R2,600', length: 'Short', sizes: ['M', 'L'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1796464831/fb26a2ef-4ab8-4824-908b-9bbeadb6b6b4.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1796464831/e8705f6d-e0de-4ff0-8b0b-d8f688388252.jpg'] },
-
-  { 
-    slug: 'baby-belle', 
-    name: 'Baby Belle', 
-    price: 'R2,600', 
-    length: 'Short', 
-    sizes: ['S', 'M'], 
-    images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795715544/IMG_3723.jpg'] 
-  },
-  // ---- WEDDING (1) ----
-  { 
-    slug: 'jadera', 
-    name: 'Jadèra', 
-    price: 'R16,000', 
-    length: 'Wedding', 
-    sizes: ['S', 'M', 'L'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719531/IMG_3704.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719512/f88432f5-33c2-4743-b999-4f34e7d285dd.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719522/IMG_3706.jpg'
-    ] 
-  },
-  // ---- LONG (23) ----
-  { 
-    slug: 'aurelia', 
-    name: 'Aurelia', 
-    price: 'R4,500', 
-    length: 'Long', 
-    sizes: ['S', 'M'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795715318/c78fac4a-7451-4b55-969f-f0c3a6cabda7.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795713660/7853e1dd-2c99-491a-933b-4564306cbebb.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795713893/4aabb06a-a608-400c-92f7-f18a3f42c2b6.jpg'
-    ] 
-  },
+  { slug: 'baby-belle', name: 'Baby Belle', price: 'R2,600', length: 'Short', sizes: ['S', 'M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795715544/IMG_3723.jpg'] },
+  { slug: 'jadera', name: 'Jadèra', price: 'R16,000', length: 'Wedding', sizes: ['S', 'M', 'L'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795719531/IMG_3704.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795719512/f88432f5-33c2-4743-b999-4f34e7d285dd.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795719522/IMG_3706.jpg'] },
+  { slug: 'aurelia', name: 'Aurelia', price: 'R4,500', length: 'Long', sizes: ['S', 'M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795715318/c78fac4a-7451-4b55-969f-f0c3a6cabda7.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795713660/7853e1dd-2c99-491a-933b-4564306cbebb.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795713893/4aabb06a-a608-400c-92f7-f18a3f42c2b6.jpg'] },
   { slug: 'bella-elan', name: 'Bella Èlan', price: 'R5,600', length: 'Long', sizes: ['XS', 'S'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795715766/IMG_3719.jpg'] },
-  { 
-    slug: 'black-swan', 
-    name: 'Black Swan', 
-    price: 'R5,000', 
-    length: 'Long', 
-    sizes: ['M'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795715929/eacce957-78e8-480c-a76e-201f0f3a974e.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795715927/c4038ad4-22be-4513-871f-272039f7aed4.jpg'
-    ] 
-  },
-  { 
-    slug: 'crystale', 
-    name: 'Crystale', 
-    price: 'R5,000', 
-    length: 'Long', 
-    sizes: ['M', 'L'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795717237/IMG_3703.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795716420/IMG_3701.jpg'
-    ] 
-  },
+  { slug: 'black-swan', name: 'Black Swan', price: 'R5,000', length: 'Long', sizes: ['M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795715929/eacce957-78e8-480c-a76e-201f0f3a974e.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795715927/c4038ad4-22be-4513-871f-272039f7aed4.jpg'] },
+  { slug: 'crystale', name: 'Crystale', price: 'R5,000', length: 'Long', sizes: ['M', 'L'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795717237/IMG_3703.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795716420/IMG_3701.jpg'] },
   { slug: 'jade-aurora', name: 'Jadè Aurora', price: 'R3,000', length: 'Long', sizes: ['S'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795717559/IMG_3698.jpg'] },
-  { 
-    slug: 'jade-diamante', 
-    name: 'Jade Diamantê', 
-    price: 'R5,000', 
-    length: 'Long', 
-    sizes: ['XS'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1796464830/cbd2797d-546e-4e7b-bb48-e8c24c356c3b.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1796464830/0f06cd54-15f6-4533-90d4-6650865e16bb.jpg'
-    ] 
-  },
+  { slug: 'jade-diamante', name: 'Jade Diamantê', price: 'R5,000', length: 'Long', sizes: ['XS'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1796464830/cbd2797d-546e-4e7b-bb48-e8c24c356c3b.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1796464830/0f06cd54-15f6-4533-90d4-6650865e16bb.jpg'] },
   { slug: 'jade-eclipse', name: 'Jadè Eclipse', price: 'R4,000', length: 'Long', sizes: ['S', 'M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795717790/476529c6-f964-4d1a-b12a-f4fa68c0c1cd.jpg'] },
   { slug: 'jade-elysee', name: 'Jadè Elysèe', price: 'R4,800', length: 'Long', sizes: ['M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795717959/1ecdf012-8253-4029-ab7e-394cf415a8f0.jpg'] },
-  { 
-    slug: 'jade-luxe', 
-    name: 'Jadè Luxe', 
-    price: 'R5,000', 
-    length: 'Long', 
-    sizes: ['XS', 'S'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795718579/IMG_3708.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795718636/IMG_1202.jpg'
-    ] 
-  },
-  { slug: 'jade-privee', name: 'Jadè Privèe', price: 'R6,000', length: 'Long', sizes: ['S','M', 'L'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795718893/c5c2da68-b896-4230-af1f-63a95c175b95.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795788788/86d498f3-df4c-4bca-b48d-1cb3257ed942.jpg'] },
-  { 
-    slug: 'jade-sienna', 
-    name: 'Jadè Sienna', 
-    price: 'R5,000', 
-    length: 'Long', 
-    sizes: ['L'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719157/8990394a-68ea-4901-b7db-0489bfd38f59.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719132/6fc56ce3-859b-4771-a48d-f4b55e8a85c6.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719197/73a46c13-a16a-478a-afc3-e37fd8ea2c38.jpg'
-    ] 
-  },
-  { 
-    slug: 'jade-solange', 
-    name: 'Jadè Solange', 
-    price: 'R4,000', 
-    length: 'Long', 
-    sizes: ['XS'], 
-    style: 'Gold dress, off-shoulder train',
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795720495/b785fdaf-38e8-4ffc-ba91-ab272ba94fb2.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795720472/6580230a-8b0b-4012-80f6-206a73f4d63d.jpg'
-    ] 
-  },
-  { 
-    slug: 'jaded-obsession', 
-    name: 'Jaded Obsession', 
-    price: 'R4,500', 
-    length: 'Long', 
-    sizes: ['L', 'XL'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719321/f0215299-f85b-4b0b-9e2c-9a346d00ab80.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719335/02acf4b8-5574-4000-afad-f4c8898b84fc.jpg'
-    ] 
-  },
-  { 
-    slug: 'jaderesa', 
-    name: 'Jadèresa', 
-    price: 'R6,000', 
-    length: 'Long', 
-    sizes: ['S', 'M'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719621/1889dc9b-e1d3-4293-adea-ccf81c6a4bc4.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719612/a424431d-d5fc-4f90-97b7-b150596b5960.jpg'
-    ] 
-  },
-  { 
-    slug: 'la-maison-de-jade', 
-    name: 'La Maison de Jadè', 
-    price: 'R5,000', 
-    length: 'Long', 
-    sizes: ['XS'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719791/b3070092-902e-4229-87c0-a0df190c9ad8.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719780/ef554fbe-60e0-4041-93da-3976a1f0f3a0.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795719770/e5b88b26-7f54-499e-9798-ea37a085dc2d.jpg'
-    ] 
-  },
+  { slug: 'jade-luxe', name: 'Jadè Luxe', price: 'R5,000', length: 'Long', sizes: ['XS', 'S'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795718579/IMG_3708.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795718636/IMG_1202.jpg'] },
+  { slug: 'jade-privee', name: 'Jadè Privèe', price: 'R6,000', length: 'Long', sizes: ['S', 'M', 'L'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795718893/c5c2da68-b896-4230-af1f-63a95c175b95.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795788788/86d498f3-df4c-4bca-b48d-1cb3257ed942.jpg'] },
+  { slug: 'jade-sienna', name: 'Jadè Sienna', price: 'R5,000', length: 'Long', sizes: ['L'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795719157/8990394a-68ea-4901-b7db-0489bfd38f59.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795719132/6fc56ce3-859b-4771-a48d-f4b55e8a85c6.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795719197/73a46c13-a16a-478a-afc3-e37fd8ea2c38.jpg'] },
+  { slug: 'jade-solange', name: 'Jadè Solange', price: 'R4,000', length: 'Long', sizes: ['XS'], style: 'Gold dress, off-shoulder train', images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795720495/b785fdaf-38e8-4ffc-ba91-ab272ba94fb2.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795720472/6580230a-8b0b-4012-80f6-206a73f4d63d.jpg'] },
+  { slug: 'jaded-obsession', name: 'Jaded Obsession', price: 'R4,500', length: 'Long', sizes: ['L', 'XL'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795719321/f0215299-f85b-4b0b-9e2c-9a346d00ab80.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795719335/02acf4b8-5574-4000-afad-f4c8898b84fc.jpg'] },
+  { slug: 'jaderesa', name: 'Jadèresa', price: 'R6,000', length: 'Long', sizes: ['S', 'M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795719621/1889dc9b-e1d3-4293-adea-ccf81c6a4bc4.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795719612/a424431d-d5fc-4f90-97b7-b150596b5960.jpg'] },
+  { slug: 'la-maison-de-jade', name: 'La Maison de Jadè', price: 'R5,000', length: 'Long', sizes: ['XS'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795719791/b3070092-902e-4229-87c0-a0df190c9ad8.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795719780/ef554fbe-60e0-4041-93da-3976a1f0f3a0.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795719770/e5b88b26-7f54-499e-9798-ea37a085dc2d.jpg'] },
   { slug: 'luna-bleu', name: 'Luna Bleu', price: 'R5,000', length: 'Long', sizes: ['S', 'M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795719870/IMG_3722.jpg'] },
-  { 
-    slug: 'maison-jade', 
-    name: 'Maison Jadè', 
-    price: 'R4,000', 
-    length: 'Long', 
-    sizes: ['S'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1796464830/6064f269-de86-4268-a5c6-b55e0d4fdabc.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1796464831/7aabaf38-cbf0-43b2-a2fd-3bec8163ff12.jpg'
-    ] 
-  },
-  { 
-    slug: 'princess-diana', 
-    name: 'Princess Diana', 
-    price: 'R3,000', 
-    length: 'Long', 
-    sizes: ['S'], 
-    style: 'Green dress',
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1796544106/2c9c48cf-d4a7-4924-8832-8f4d857f4f5c.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1796544106/7d2c18ae-6f7d-4db6-bf36-778096c9c6f9.jpg'
-    ] 
-  },
-  { 
-    slug: 'princess-valentina', 
-    name: 'Princess Valentina', 
-    price: 'R4,000', 
-    length: 'Long', 
-    sizes: ['S', 'M'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795720323/IMG_3650.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795720322/IMG_3649.jpg'
-    ] 
-  },
-  { 
-    slug: 'royal-swan', 
-    name: 'Royal Swan', 
-    price: 'R5,000', 
-    length: 'Long', 
-    sizes: ['XS', 'S'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795712339/IMG_3652.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795712106/IMG_3651.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795712073/1887cbaa-5d78-44ae-ada7-c3464762176e.jpg'
-    ] 
-  },
-  { 
-    slug: 'scarlett-white', 
-    name: 'Scarlett White', 
-    price: 'R4,000', 
-    length: 'Long', 
-    sizes: ['M'], 
-    images: [
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795710709/709232f1-c146-4f95-8242-a016ceb60d54.jpg',
-      'https://res.cloudinary.com/enizzbs6/image/upload/v1795710697/7fa9b239-d759-4c06-87b7-add932c0055b.jpg'
-    ] 
-  },
+  { slug: 'maison-jade', name: 'Maison Jadè', price: 'R4,000', length: 'Long', sizes: ['S'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1796464830/6064f269-de86-4268-a5c6-b55e0d4fdabc.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1796464831/7aabaf38-cbf0-43b2-a2fd-3bec8163ff12.jpg'] },
+  { slug: 'princess-diana', name: 'Princess Diana', price: 'R3,000', length: 'Long', sizes: ['S'], style: 'Green dress', images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1796544106/2c9c48cf-d4a7-4924-8832-8f4d857f4f5c.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1796544106/7d2c18ae-6f7d-4db6-bf36-778096c9c6f9.jpg'] },
+  { slug: 'princess-valentina', name: 'Princess Valentina', price: 'R4,000', length: 'Long', sizes: ['S', 'M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795720323/IMG_3650.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795720322/IMG_3649.jpg'] },
+  { slug: 'royal-swan', name: 'Royal Swan', price: 'R5,000', length: 'Long', sizes: ['XS', 'S'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795712339/IMG_3652.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795712106/IMG_3651.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795712073/1887cbaa-5d78-44ae-ada7-c3464762176e.jpg'] },
+  { slug: 'scarlett-white', name: 'Scarlett White', price: 'R4,000', length: 'Long', sizes: ['M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795710709/709232f1-c146-4f95-8242-a016ceb60d54.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1795710697/7fa9b239-d759-4c06-87b7-add932c0055b.jpg'] },
   { slug: 'velvet-amour', name: 'Velvet Amour', price: 'R4,500', length: 'Long', sizes: ['M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795710399/IMG_3700.jpg'] },
   { slug: 'vivienna', name: 'Vivienna', price: 'R3,000', length: 'Long', sizes: ['M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795720650/b32be5f7-6683-49d1-afb8-d174d35fdede.jpg'] },
   { slug: 'scarlett-empress', name: 'Scarlett Empress', price: 'R5,000', length: 'Long', sizes: ['S', 'M'], images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1796464830/ab322714-1045-4eb3-ae8a-9f81e9621f2e.jpg', 'https://res.cloudinary.com/enizzbs6/image/upload/v1796464829/59a9b1a8-6534-4848-a405-0252572e01bf.jpg'] },
@@ -319,7 +145,7 @@ function CarSlideshow({ images, name }: { images: string[]; name: string }) {
   )
 }
 
-type Page = 'home' | 'dresses' | 'cars' | 'why-us' | 'gallery' | 'contact'
+type Page = 'home' | 'dresses' | 'cars' | 'why-us' | 'gallery' | 'contact' | 'makeup'
 type DressFilter = 'All' | 'Short' | 'Long' | 'Wedding'
 
 export default function Jaded() {
@@ -380,7 +206,6 @@ export default function Jaded() {
     if (filter) setDressFilter(filter)
 
     if (!sectionId) {
-      // Reset before rendering the next page so it never appears at the old scroll position.
       window.scrollTo({ top: 0, behavior: 'instant' })
       return
     }
@@ -456,7 +281,6 @@ export default function Jaded() {
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
         body { overscroll-behavior-y: none; }
         .video-fade-in { animation: fadeInVideo 2s ease-in-out forwards; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes fadeInVideo { from { opacity: 0; } to { opacity: 1; } }
         .smooth-scroll { -webkit-overflow-scrolling: touch; }
         .swiper-button-next, .swiper-button-prev { color: #C9A0A0 !important; width: 36px !important; height: 36px !important; transition: all 0.3s ease; }
@@ -477,7 +301,7 @@ export default function Jaded() {
             <span className="font-cursive text-3xl sm:text-4xl md:text-5xl text-jc-rose mt-2 tracking-wide">Jaded</span>
           </button>
 
-          <div className={`hidden md:flex items-center gap-6 lg:gap-8 text-xs font-semibold tracking-[0.15em] uppercase transition-colors duration-500 ${scrolled || currentPage !== 'home' ? 'text-jc-charcoal' : 'text-white drop-shadow-md'}`}>
+          <div className={`hidden md:flex items-center gap-5 lg:gap-7 text-xs font-semibold tracking-[0.15em] uppercase transition-colors duration-500 ${scrolled || currentPage !== 'home' ? 'text-jc-charcoal' : 'text-white drop-shadow-md'}`}>
             <button onClick={() => navigateTo('home')} className="hover:text-jc-rose transition-colors duration-300 py-2">Home</button>
             
             <div className="relative group flex items-center">
@@ -491,6 +315,7 @@ export default function Jaded() {
               </div>
             </div>
 
+            <button onClick={() => navigateTo('makeup')} className={`hover:text-jc-rose transition-colors duration-300 py-2 ${currentPage === 'makeup' ? 'text-jc-rose' : ''}`}>Makeup</button>
             <button onClick={() => navigateTo('cars')} className="hover:text-jc-rose transition-colors duration-300 py-2">Jaded Car Rentals</button>
             <button onClick={() => navigateTo('gallery')} className={`hover:text-jc-rose transition-colors duration-300 py-2 ${currentPage === 'gallery' ? 'text-jc-rose' : ''}`}>Gallery</button>
             <button onClick={() => navigateTo('why-us')} className={`hover:text-jc-rose transition-colors duration-300 py-2 ${currentPage === 'why-us' ? 'text-jc-rose' : ''}`}>Why Us</button>
@@ -526,6 +351,7 @@ export default function Jaded() {
               <button type="button" onClick={() => navigateTo('dresses', undefined, 'Long')} className="text-left text-xs font-medium tracking-widest uppercase text-jc-charcoal/60 pl-4 py-3 border-b border-jc-rose/10">Long Dresses</button>
               <button type="button" onClick={() => navigateTo('dresses', undefined, 'Wedding')} className="text-left text-xs font-medium tracking-widest uppercase text-jc-charcoal/60 pl-4 py-3 border-b border-jc-rose/10">Wedding Dresses</button>
             </div>
+            <button type="button" onClick={() => navigateTo('makeup')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Makeup</button>
             <button type="button" onClick={() => navigateTo('cars')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Jaded Car Rentals</button>
             <button type="button" onClick={() => navigateTo('gallery')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Gallery</button>
             <button type="button" onClick={() => navigateTo('why-us')} className="text-left text-sm font-semibold tracking-widest uppercase text-jc-charcoal/80 py-3 border-b border-jc-rose/10">Why Us</button>
@@ -679,7 +505,28 @@ export default function Jaded() {
             </div>
           </section>
 
-          <section className="py-16 md:py-20 bg-jc-ivory">
+          {/* MAKEUP TEASER */}
+          <section className="py-16 md:py-24 bg-jc-ivory">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+              <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+                <div className="aspect-[4/3] md:aspect-square overflow-hidden bg-white">
+                  <img src={MAKEUP_IMAGES[0]} alt="Jaded Glam Studio makeup artistry" className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" />
+                </div>
+                <div>
+                  <p className="text-jc-rose text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4">The Jaded Glam Studio</p>
+                  <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-jc-charcoal mb-4 md:mb-6 leading-tight">The finishing touch to your Jaded look.</h2>
+                  <p className="text-sm md:text-base text-jc-charcoal/60 font-light leading-relaxed mb-6 md:mb-8 max-w-md">
+                    Soft glam, bridal artistry, and editorial looks — our makeup artists bring out your best features so you feel effortlessly radiant from first photo to final dance.
+                  </p>
+                  <button onClick={() => navigateTo('makeup')} className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-jc-rose hover:text-[#C28F8F] transition-colors duration-300">
+                    Explore Makeup <ArrowRight size={14} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-16 md:py-20 bg-white border-y border-jc-rose/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-8 md:mb-10">
                 <div>
@@ -692,7 +539,7 @@ export default function Jaded() {
               </div>
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {cars.slice(0, 2).map((car) => (
-                  <div key={car.id} className="group bg-white border border-jc-rose/20 overflow-hidden hover:shadow-xl transition-all duration-500">
+                  <div key={car.id} className="group bg-jc-ivory border border-jc-rose/20 overflow-hidden hover:shadow-xl transition-all duration-500">
                     <div className="h-32 sm:h-44 overflow-hidden">
                       <img src={car.images[0]} alt={car.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
                     </div>
@@ -706,7 +553,7 @@ export default function Jaded() {
             </div>
           </section>
 
-          <section className="py-16 md:py-20 bg-white border-y border-jc-rose/10">
+          <section className="py-16 md:py-20 bg-jc-ivory">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <div className="flex flex-col md:flex-row justify-between md:items-end gap-4 mb-8 md:mb-10">
                 <div>
@@ -719,13 +566,72 @@ export default function Jaded() {
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
                 {galleryImages.slice(0, 4).map(({ image: img, name }, i) => (
-                  <div key={i} className="aspect-square overflow-hidden bg-jc-ivory">
+                  <div key={i} className="aspect-square overflow-hidden bg-white">
                     <img src={img} alt={name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
                   </div>
                 ))}
               </div>
             </div>
           </section>
+        </div>
+      )}
+
+      {/* --- MAKEUP PAGE --- */}
+      {currentPage === 'makeup' && (
+        <div className="pt-24 md:pt-32 pb-16 md:pb-24 min-h-screen bg-jc-ivory page-transition">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+
+            <div className="text-center mb-10 md:mb-16">
+              <p className="text-jc-rose text-xs font-semibold tracking-widest uppercase mb-3 md:mb-4">The Jaded Glam Studio</p>
+              <h1 className="font-serif text-3xl sm:text-4xl md:text-6xl text-jc-charcoal mb-3 md:mb-4">Makeup Artistry</h1>
+              <div className="w-16 h-[1px] bg-jc-rose mx-auto mb-4" />
+              <p className="text-jc-charcoal/60 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+                Whether it's your wedding day, a matric dance, or a milestone celebration — our artists tailor every look to your features, outfit, and the moment.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-14 md:mb-20">
+              {MAKEUP_IMAGES.map((img, i) => (
+                <div key={i} className="aspect-[4/5] overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-500">
+                  <img src={img} alt={`Jaded makeup artistry ${i + 1}`} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" />
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 mb-14 md:mb-20">
+              {[
+                { icon: <Sparkles className="text-jc-rose mb-3" size={24} />, title: 'Bridal & Event Glam', desc: 'Long-wear, photo-ready makeup designed for your biggest moments — from ceremony to last dance.' },
+                { icon: <Heart className="text-jc-rose mb-3" size={24} />, title: 'Private Glam Sessions', desc: 'One-on-one sessions where we design a look around your features, outfit, and personal style.' },
+                { icon: <Scissors className="text-jc-rose mb-3" size={24} />, title: 'On-Location & Travel', desc: 'We come to you. Home, hotel, or venue — our artists arrive prepared for wherever the day takes you.' },
+              ].map((service, i) => (
+                <div key={i} className="bg-white p-6 md:p-8 border border-jc-rose/10 transition-all duration-300 hover:shadow-md">
+                  {service.icon}
+                  <h3 className="font-serif text-lg md:text-xl text-jc-charcoal mb-2">{service.title}</h3>
+                  <p className="text-sm text-jc-charcoal/60 leading-relaxed">{service.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-white p-8 md:p-12 border border-jc-rose/20 shadow-sm max-w-2xl mx-auto text-center">
+              <h2 className="font-serif text-2xl md:text-3xl text-jc-charcoal mb-3">What's Included</h2>
+              <ul className="text-sm text-jc-charcoal/70 space-y-2 mb-8 text-left max-w-md mx-auto">
+                <li>• Skin prep and priming for long-lasting wear</li>
+                <li>• Custom colour matching for your outfit and undertones</li>
+                <li>• Lashes included</li>
+                <li>• Setting spray and touch-up guidance</li>
+                <li>• Optional trial session for bridal and special events</li>
+              </ul>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <a href={`${WHATSAPP}?text=${encodeURIComponent('Hi Jaded, I would like to enquire about makeup services.')}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-jc-rose text-white px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-[#C28F8F] transition-all duration-300 shadow-md">
+                  <MessageCircle size={16} /> Book Makeup
+                </a>
+                <button onClick={() => navigateTo('contact')} className="flex items-center justify-center gap-2 border border-jc-rose text-jc-rose px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-jc-rose hover:text-white transition-all duration-300">
+                  Contact Us <Send size={16} />
+                </button>
+              </div>
+            </div>
+
+          </div>
         </div>
       )}
 
@@ -866,7 +772,7 @@ export default function Jaded() {
         </div>
       )}
 
-      {/* --- CONTACT PAGE (NEW) --- */}
+      {/* --- CONTACT PAGE --- */}
       {currentPage === 'contact' && (
         <div className="pt-24 md:pt-32 pb-16 md:pb-24 min-h-screen bg-jc-ivory page-transition">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
@@ -894,7 +800,6 @@ export default function Jaded() {
               </a>
             </div>
 
-            {/* Leave a message redirect section */}
             <div className="bg-white p-8 md:p-12 border border-jc-rose/20 shadow-sm max-w-xl mx-auto">
               <h3 className="font-serif text-2xl text-jc-charcoal mb-3">Leave us a message</h3>
               <p className="text-sm text-jc-charcoal/60 mb-6">
