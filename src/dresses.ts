@@ -46,7 +46,7 @@ export const dressSeeds: DressSeed[] = [
   {
     slug: 'bella-elan',
     name: 'Bella Èlan',
-    price: 'R5,600',
+    price: 'R6,000',
     length: 'Long',
     sizes: ['XS', 'S'],
     images: ['https://res.cloudinary.com/enizzbs6/image/upload/v1795715766/IMG_3719.jpg'],
