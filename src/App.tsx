@@ -127,39 +127,68 @@ const PageHead = ({ eyebrow, title, sub }: { eyebrow: string; title: string; sub
   </Reveal>
 )
 
-/* ---------- preloader ---------- */
+/* ---------- preloader: "The Coronation" ---------- */
 function Preloader({ done }: { done: () => void }) {
   const [out, setOut] = useState(false)
   useEffect(() => {
-    const a = setTimeout(() => setOut(true), 3200), b = setTimeout(done, 4200)
+    const a = setTimeout(() => setOut(true), 4300), b = setTimeout(done, 5500)
     return () => { clearTimeout(a); clearTimeout(b) }
   }, [done])
-  const skip = () => { setOut(true); setTimeout(done, 900) }
+  const skip = () => { setOut(true); setTimeout(done, 1100) }
+  const dust = Array.from({ length: 18 }, (_, i) => ({ x: (i * 37 + 11) % 100, s: 4 + ((i * 5) % 9), d: ((i * 53) % 35) / 10, t: 4.5 + ((i * 7) % 5) }))
+  const burst = [[-130, -80], [0, -120], [130, -80], [-170, 10], [170, 10], [-90, 70], [90, 70]]
+  const edge = 'transition-transform duration-[1200ms] ease-[cubic-bezier(.75,0,.2,1)] delay-200'
   return (
-    <div onClick={skip} role="status" aria-label="Loading Jaded" className={`fixed inset-0 z-[300] grid place-items-center bg-jc-ivory cursor-pointer transition-transform duration-[1000ms] ease-[cubic-bezier(.75,0,.2,1)] ${out ? '-translate-y-full rounded-b-[50%]' : ''}`}>
+    <div onClick={skip} role="status" aria-label="Loading Jaded" className={`fixed inset-0 z-[300] cursor-pointer overflow-hidden ${out ? 'pointer-events-none' : ''}`}>
       <style>{`
-        .pl-d{stroke-dasharray:1;stroke-dashoffset:1;animation:pld 1.5s .2s cubic-bezier(.5,0,.2,1) forwards}
-        .pl-j{opacity:0;transform-box:fill-box;transform-origin:center;animation:plj .7s ease-out forwards}
-        .pl-w{fill:transparent;stroke:#C9A0A0;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3200;stroke-dashoffset:3200;animation:plw 2.3s .9s cubic-bezier(.45,0,.25,1) forwards}
-        .pl-l{transform:scaleX(0);transform-origin:center;animation:pll 1.2s 2.3s ease-out forwards}
-        .pl-s{opacity:0;transform-box:fill-box;transform-origin:center;animation:pls 1.8s ease-in-out infinite}
-        @keyframes pld{to{stroke-dashoffset:0}}
-        @keyframes plj{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
-        @keyframes plw{0%{stroke-dashoffset:3200;fill:transparent}85%{fill:transparent}100%{stroke-dashoffset:0;fill:#C9A0A0}}
-        @keyframes pll{to{transform:scaleX(1)}}
-        @keyframes pls{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
-        @media (prefers-reduced-motion:reduce){.pl-d,.pl-w,.pl-l{animation:none;stroke-dashoffset:0;fill:#C9A0A0;transform:none}.pl-j{animation:none;opacity:1}.pl-s{animation:none}}
+        .pl-glow{animation:plg 3.6s ease-in-out infinite}
+        .pl-dust{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle,#F6DADA,#C9A0A0);opacity:0;animation:pld linear infinite}
+        .pl-out{fill:none;stroke:#C9A0A0;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3400;stroke-dashoffset:3400;stroke-width:.8;animation:plo 2.1s .3s cubic-bezier(.5,0,.2,1) forwards,plb 1.2s 2.1s ease-out forwards}
+        .pl-fill{opacity:0;fill:url(#plgrad);stroke:url(#plgrad);stroke-width:.5;stroke-linejoin:round;animation:plf 1.1s 2s ease-out forwards,plbold 1.4s 2s ease-out forwards,pls 2.6s 3.1s ease-in-out infinite;filter:drop-shadow(0 4px 14px rgba(201,160,160,.55))}
+        .pl-crown{position:absolute;left:50%;top:-7%;margin-left:-.55em;line-height:1;opacity:0;filter:drop-shadow(0 8px 14px rgba(120,70,70,.35));animation:plc 1.1s 2s cubic-bezier(.3,1.4,.5,1) forwards,plfl 3.2s 3.2s ease-in-out infinite}
+        .pl-b{position:absolute;left:50%;top:4%;line-height:1;opacity:0;animation:plx 1.3s 2.55s ease-out forwards}
+        .pl-pen{position:absolute;top:60%;left:12%;opacity:0;color:#C9A0A0;filter:drop-shadow(0 0 8px #C9A0A0);animation:plp 2.1s .3s linear forwards}
+        .pl-tag{opacity:0;animation:plt 1.2s 3s ease-out forwards}
+        @keyframes plg{0%,100%{transform:scale(.9);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+        @keyframes pld{0%{opacity:0;transform:translateY(0)}15%{opacity:.8}100%{opacity:0;transform:translateY(-105vh)}}
+        @keyframes plo{to{stroke-dashoffset:0}}
+        @keyframes plb{to{stroke-width:2.6;opacity:.0}}
+        @keyframes plf{to{opacity:1}}
+        @keyframes plbold{from{stroke-width:.5}to{stroke-width:3}}
+        @keyframes pls{0%,100%{filter:drop-shadow(0 4px 14px rgba(201,160,160,.5))}50%{filter:drop-shadow(0 4px 26px rgba(246,200,200,.95))}}
+        @keyframes plc{0%{opacity:0;transform:translateY(-320%) rotate(-35deg) scale(1.4)}55%{opacity:1;transform:translateY(10%) rotate(8deg) scale(1)}75%{transform:translateY(-8%) rotate(-12deg)}100%{opacity:1;transform:translateY(0) rotate(-7deg)}}
+        @keyframes plfl{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-5px) rotate(-3deg)}}
+        @keyframes plx{0%{opacity:0;transform:translate(0,0) scale(.2)}20%{opacity:1}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(1.1) rotate(35deg)}}
+        @keyframes plp{0%{left:12%;opacity:0;transform:translateY(0)}6%{opacity:1}25%{transform:translateY(-22px)}50%{transform:translateY(10px)}75%{transform:translateY(-16px)}94%{opacity:1}100%{left:88%;opacity:0;transform:translateY(0)}}
+        @keyframes plt{from{opacity:0;transform:translateY(10px);letter-spacing:.1em}to{opacity:1;transform:none;letter-spacing:.34em}}
+        @media (prefers-reduced-motion:reduce){.pl-out{animation:none;opacity:0}.pl-fill{animation:none;opacity:1;stroke-width:3}.pl-crown{animation:none;opacity:1;transform:rotate(-7deg)}.pl-b,.pl-pen,.pl-glow,.pl-dust{display:none}.pl-tag{animation:none;opacity:1;letter-spacing:.34em}}
       `}</style>
-      <svg viewBox="0 0 600 300" className="w-[min(88vw,560px)] overflow-visible" aria-hidden="true">
-        <g transform="translate(236 20) scale(1.28)" fill="none" stroke="#C9A0A0" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
-          <path className="pl-d" pathLength={1} d="M10 40 L20 15 L35 30 L50 5 L65 30 L80 15 L90 40 Z" />
-          <path className="pl-d" pathLength={1} d="M5 40 Q50 50 95 40" />
-          {[[20, 15, 1.5], [50, 5, 1.8], [80, 15, 2.1]].map(([x, y, t]) => <circle key={x} className="pl-j" style={{ animationDelay: `${t}s` }} cx={x} cy={y} r="2.2" fill="#C9A0A0" />)}
-        </g>
-        <text x="50%" y="215" textAnchor="middle" className="pl-w" style={{ fontFamily: 'Tangerine, cursive', fontSize: 150 }}>Jaded</text>
-        {[[96, 120, 0], [512, 96, .6], [470, 230, 1.1], [130, 240, 1.5]].map(([x, y, d], i) => <path key={i} className="pl-s" style={{ animationDelay: `${d}s` }} d={`M${x} ${y - 9}L${x + 2} ${y - 2}L${x + 9} ${y}L${x + 2} ${y + 2}L${x} ${y + 9}L${x - 2} ${y + 2}L${x - 9} ${y}L${x - 2} ${y - 2}Z`} fill="#C9A0A0" />)}
-        <line className="pl-l" x1="210" x2="390" y1="262" y2="262" stroke="#C9A0A0" strokeWidth=".8" />
-      </svg>
+
+      <div className={`absolute inset-y-0 left-0 w-1/2 border-r border-jc-rose/30 bg-jc-ivory ${edge} ${out ? '-translate-x-full' : ''}`} />
+      <div className={`absolute inset-y-0 right-0 w-1/2 border-l border-jc-rose/30 bg-jc-ivory ${edge} ${out ? 'translate-x-full' : ''}`} />
+
+      <div className={`absolute inset-0 grid place-items-center transition-all duration-700 ease-out ${out ? 'scale-110 opacity-0 blur-sm' : ''}`}>
+        <div className="pl-glow absolute h-[70vmin] w-[70vmin] rounded-full" style={{ background: 'radial-gradient(circle, rgba(201,160,160,.38) 0%, rgba(201,160,160,.12) 45%, transparent 70%)' }} />
+        {dust.map((p, i) => <span key={i} className="pl-dust" style={{ left: `${p.x}%`, width: p.s, height: p.s, animationDelay: `${p.d}s`, animationDuration: `${p.t}s` }} />)}
+
+        <div className="relative w-[min(90vw,620px)]" style={{ aspectRatio: '600 / 300' }}>
+          <svg viewBox="0 0 600 300" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="plgrad" gradientUnits="userSpaceOnUse" x1="-600" y1="0" x2="0" y2="0">
+                <stop offset="0" stopColor="#B98585" /><stop offset=".3" stopColor="#E9BFBF" /><stop offset=".5" stopColor="#FFF4F0" /><stop offset=".7" stopColor="#E9BFBF" /><stop offset="1" stopColor="#B98585" />
+                <animate attributeName="x1" from="-700" to="700" dur="2.8s" repeatCount="indefinite" />
+                <animate attributeName="x2" from="-100" to="1300" dur="2.8s" repeatCount="indefinite" />
+              </linearGradient>
+            </defs>
+            <text x="50%" y="236" textAnchor="middle" className="pl-out" style={{ fontFamily: 'Tangerine, cursive', fontSize: 200 }}>Jaded</text>
+            <text x="50%" y="236" textAnchor="middle" className="pl-fill" style={{ fontFamily: 'Tangerine, cursive', fontSize: 200 }}>Jaded</text>
+          </svg>
+          <span className="pl-pen text-2xl" aria-hidden="true">✦</span>
+          <span className="pl-crown select-none" style={{ fontSize: 'clamp(46px, 11vw, 88px)' }} aria-hidden="true">👑</span>
+          {burst.map(([x, y], i) => <span key={i} className="pl-b select-none" style={{ ['--bx' as string]: `${x}px`, ['--by' as string]: `${y}px`, marginLeft: '-.5em', fontSize: 'clamp(16px, 3.4vw, 26px)', animationDelay: `${2.55 + i * 0.04}s` }} aria-hidden="true">✨</span>)}
+          <p className="pl-tag absolute inset-x-0 -bottom-3 text-center font-serif text-[11px] uppercase text-jc-rose sm:text-xs">Rent elegance</p>
+        </div>
+      </div>
     </div>
   )
 }
